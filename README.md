@@ -143,6 +143,11 @@ De skills **verwijderen of overschrijven nooit** automatisch een factuur of bon.
 verwijderen doe je bewust met de hand in de CSV-bestanden. Zo kan een verkeerd begrepen opdracht
 nooit stilletjes je administratie wissen.
 
+Houd bij het aanpassen de notatie aan die er al staat: datums als `2026-05-31`, bedragen als `1234.50`,
+kwartalen als `2026-Q2` en voor een factuur de status `draft`, `sent` of `paid`. Kan Vink een waarde niet
+lezen, dan stopt elk overzicht en noemt het de rij, zodat een factuur of bon nooit ongemerkt buiten je
+aangifte valt.
+
 ---
 
 ## Voor de maintainer (updates uitbrengen)

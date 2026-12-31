@@ -105,8 +105,11 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/admin.mjs" compute-receipt /tmp/bon.json
 ```
 Dit rekent om naar euro en bepaalt het kwartaal, zonder iets weg te schrijven. Toon beknopt uit die
 output: leverancier, datum, bedrag in euro (en het originele bedrag + koers indien omgerekend),
-BTW-bedrag, `vat_status` + één regel waarom, categorie, kwartaal. Meld alles uit `warnings`. Vraag
-bevestiging.
+BTW-bedrag, `vat_status` + één regel waarom, categorie, kwartaal. Vraag bevestiging.
+
+Meld alles uit `warnings`. Gaat het over de btw of de datum (meer btw dan 21%, een bondatum in de
+toekomst), lees de bon dan eerst opnieuw: vaak is het bedrag exclusief btw overgenomen of het jaar
+verkeerd gelezen.
 
 ### 8. Na bevestiging: bewaar origineel + leg vast
 1. **Kopieer het bronbestand** naar het kwartaalmapje `bonnen/<vat_period>/` (bewaarplicht

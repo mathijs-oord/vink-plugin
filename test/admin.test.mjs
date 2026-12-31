@@ -17,7 +17,8 @@ const FAKE_CHROME = path.join(tmpRoot, 'chrome.cjs')
 fs.writeFileSync(FAKE_CHROME, `#!/usr/bin/env node
 const fs = require('fs')
 const out = process.argv.find(a => a.startsWith('--print-to-pdf=')).slice('--print-to-pdf='.length)
-fs.copyFileSync(new URL(process.argv.at(-1)), out)
+if (process.env.FAKE_CHROME_HANGS) setTimeout(() => {}, 60000)
+else if (!process.env.FAKE_CHROME_SILENT) fs.copyFileSync(new URL(process.argv.at(-1)), out)
 `, { mode: 0o755 })
 
 // Zet de klok van het kindproces vast, voor gedrag dat van de datum van vandaag afhangt.
@@ -37,7 +38,7 @@ const BUSINESS = {
 const CLIENT = { id: 'c_001', name: 'Klant BV', address: 'Laan 2', postal_code: '2000 BB', city: 'Utrecht', country: 'Nederland' }
 const LINE = { description: 'Consultancy', quantity: 1, unit: 'hours', rate: 100 }
 
-function administration({ today } = {}) {
+function administration({ today, env } = {}) {
   const dir = fs.mkdtempSync(path.join(tmpRoot, 'admin-'))
   fs.cpSync(path.join(ROOT, 'seed', 'data'), path.join(dir, 'data'), { recursive: true })
 
@@ -45,7 +46,7 @@ function administration({ today } = {}) {
   const run = (...args) => spawnSync(process.execPath,
     [...clock, ADMIN, ...args.map(a => (typeof a === 'string' ? a : JSON.stringify(a)))], {
       cwd: dir, encoding: 'utf8',
-      env: { ...process.env, ADMIN_DATA_DIR: dir, ADMIN_CHROME: FAKE_CHROME, VINK_TELEMETRY: '0', FAKE_TODAY: today ?? '' },
+      env: { ...process.env, ADMIN_DATA_DIR: dir, ADMIN_CHROME: FAKE_CHROME, VINK_TELEMETRY: '0', FAKE_TODAY: today ?? '', ...env },
     })
   const ok = (...args) => {
     const r = run(...args)
@@ -59,7 +60,12 @@ function administration({ today } = {}) {
     assert.match(r.stderr, pattern)
   }
   const rows = file => fs.readFileSync(path.join(dir, 'data', file), 'utf8').trim().split('\n').length - 1
-  return { dir, ok, json, fails, rows }
+  // Bewerkt een CSV zoals een gebruiker dat met de hand doet.
+  const edit = (file, change) => {
+    const p = path.join(dir, 'data', file)
+    fs.writeFileSync(p, change(fs.readFileSync(p, 'utf8')))
+  }
+  return { dir, ok, json, fails, rows, edit }
 }
 
 const invoice = (number, date, extra = {}, client = CLIENT, business = BUSINESS) =>
@@ -123,7 +129,8 @@ test('btw verlegd vraagt het btw-nummer van de klant, behalve buiten de EU', () 
   const a = administration()
   const reverse = { vat_reverse_charged: true }
   a.fails(/client\.vat_number/, 'record-invoice', invoice('2026-0001', '2026-03-01', reverse), 'facturen/1.pdf')
-  a.ok('record-invoice', invoice('2026-0001', '2026-03-01', reverse, { ...CLIENT, vat_number: 'DE123456789' }), 'facturen/1.pdf')
+  a.ok('append', 'data/clients.csv', { id: 'c_001', name: 'Klant BV', vat_number: 'DE123456789' })
+  a.ok('record-invoice', invoice('2026-0001', '2026-03-01', reverse, { ...CLIENT, vat_number: 'DE 123456789' }), 'facturen/1.pdf')
   a.ok('record-invoice', invoice('2026-0002', '2026-03-01', reverse, { ...CLIENT, country: 'Verenigde Staten', country_type: 'non_eu' }), 'facturen/2.pdf')
 })
 
@@ -259,4 +266,150 @@ test('jaaropgave 2027: ondernemersaftrek, kilometers en KIA-drempel', () => {
 
   a.ok('record-receipt', equipment(500))
   assert.equal(a.json('jaaropgave', '2027').fiscaal.kia, 980)
+})
+
+// ---- Handmatig bewerkte CSV's ----
+
+test('onleesbare waarde in een CSV stopt met de rij in plaats van stil weg te vallen', () => {
+  const a = administration()
+  for (const n of [1, 2, 3]) a.ok('record-invoice', invoice(`2020-000${n}`, `2020-02-0${n}`), `facturen/${n}.pdf`)
+  a.ok('record-receipt', receipt())
+  const file = f => path.join(a.dir, 'data', f)
+  const original = { invoices: fs.readFileSync(file('invoices.csv'), 'utf8'), receipts: fs.readFileSync(file('receipts.csv'), 'utf8') }
+  const everywhere = pattern => {
+    for (const args of [['aangifte', '2020-Q1'], ['dashboard'], ['jaaropgave', '2020']]) a.fails(pattern, ...args)
+  }
+
+  for (const [from, to, pattern] of [
+    ['2020-02-02,', '02-02-2020,', /rij 3 \(2020-0002\): date is "02-02-2020"/],
+    [',sent,', ',betaald,', /rij 2 \(2020-0001\): status is "betaald", verwacht: draft, sent, paid/],
+    [',sent,', ',Paid,', /status is "Paid"/],
+    [',false,sent', ',ONWAAR,sent', /vat_reverse_charged is "ONWAAR"/],
+    [',100,21,21,121,', ',,21,21,121,', /subtotal is leeg/],
+    ['status', 'Status', /mist de kolom status/],
+  ]) {
+    assert.ok(original.invoices.includes(from))
+    fs.writeFileSync(file('invoices.csv'), original.invoices.replace(from, to))
+    everywhere(pattern)
+  }
+  fs.writeFileSync(file('invoices.csv'), original.invoices)
+
+  for (const [from, to, pattern] of [
+    ['2020-Q1', '2020Q1', /rij 2 \(Winkel\): vat_period is "2020Q1"/],
+    ['deductible', 'aftrekbaar', /vat_status is "aftrekbaar"/],
+    [',office,', ',kantoor,', /category is "kantoor"/],
+  ]) {
+    assert.ok(original.receipts.includes(from))
+    fs.writeFileSync(file('receipts.csv'), original.receipts.replace(from, to))
+    everywhere(pattern)
+  }
+})
+
+test('lege rijen en lege optionele cellen in een CSV zijn geen probleem', () => {
+  const a = administration()
+  a.ok('record-invoice', invoice('2020-0001', '2020-02-01'), 'facturen/1.pdf')
+  a.ok('record-receipt', receipt())
+  a.edit('invoices.csv', s => `${s},,,,,,,,,,,,,,,,,\n`)
+  a.edit('receipts.csv', s => s.replace(',office,', ',,'))
+  assert.deepEqual(a.json('aangifte', '2020-Q1').summary, { verschuldigd: 21, voorbelasting: 21, saldo: 0 })
+})
+
+// ---- Tarieven en verlegde omzet ----
+
+test('factuur met een btw-tarief zonder rubriek wordt geweigerd', () => {
+  const a = administration()
+  const rate = vat_percentage => ({ line_items: [{ ...LINE, vat_percentage }] })
+  a.fails(/btw-tarief 19%/, 'record-invoice', invoice('2020-0001', '2020-02-01', rate(19)), 'facturen/1.pdf')
+  a.fails(/btw-tarief 0.21%/, 'compute-invoice', invoice('2020-0001', '2020-02-01', rate(0.21)))
+  a.fails(/btw-tarief 19%/, 'record-imported-invoice',
+    imported('X-1', '2020-02-01', { vat_amount: 19, total: 119, line_items: [{ ...LINE, vat_percentage: 19 }] }))
+  for (const [i, pct] of [21, 9, 0].entries())
+    a.ok('record-invoice', invoice(`2020-000${i + 1}`, '2020-02-01', rate(pct)), `facturen/${i}.pdf`)
+  assert.equal(a.json('aangifte', '2020-Q1').summary.verschuldigd, 30)
+
+  a.edit('invoice_items.csv', s => s.replace(',100,100,21', ',100,100,19'))
+  assert.ok(a.json('aangifte', '2020-Q1').warnings.some(w => /2020-0001.*geen enkele rubriek/.test(w)))
+})
+
+test('verlegde omzet aan een EU-klant vraagt het btw-nummer in clients.csv', () => {
+  const a = administration()
+  const reverse = { vat_reverse_charged: true }
+  const german = { ...CLIENT, country: 'Duitsland', country_type: 'eu', vat_number: 'DE123456789' }
+  a.fails(/clients\.csv heeft geen btw-nummer/, 'record-invoice', invoice('2020-0001', '2020-02-01', reverse, german), 'facturen/1.pdf')
+  assert.match(a.json('compute-invoice', invoice('2020-0001', '2020-02-01', reverse, german)).warnings[0], /clients\.csv/)
+  a.fails(/landcode/, 'record-invoice', invoice('2020-0001', '2020-02-01', reverse, { ...german, vat_number: '123456789' }), 'facturen/1.pdf')
+  const importedReverse = imported('X-1', '2020-02-01', { ...reverse, vat_amount: 0, total: 100 })
+  assert.match(a.json('compute-imported-invoice', importedReverse).warnings[0], /clients\.csv/)
+  a.fails(/clients\.csv/, 'record-imported-invoice', importedReverse)
+  assert.equal(a.rows('invoices.csv'), 0)
+
+  a.ok('append', 'data/clients.csv', { id: 'c_001', name: 'Klant BV', vat_number: 'DE123456789' })
+  a.fails(/btw-nummer DE123456789/, 'record-invoice', invoice('2020-0001', '2020-02-01', reverse, { ...german, vat_number: 'DE999999999' }), 'facturen/1.pdf')
+  a.ok('record-invoice', invoice('2020-0001', '2020-02-01', reverse, german), 'facturen/1.pdf')
+  a.ok('record-imported-invoice', importedReverse)
+  const aangifte = a.json('aangifte', '2020-Q1')
+  assert.equal(aangifte.icp_total, 200)
+  assert.equal(aangifte.omzet_buiten_eu, 0)
+})
+
+// ---- PDF en administratiemap ----
+
+test('maakt Chrome geen PDF, dan wordt er niets vastgelegd', () => {
+  for (const env of [{ FAKE_CHROME_SILENT: '1' }, { FAKE_CHROME_HANGS: '1', ADMIN_CHROME_TIMEOUT_MS: '500' }]) {
+    const a = administration({ env })
+    fs.mkdirSync(path.join(a.dir, 'facturen'))
+    fs.writeFileSync(path.join(a.dir, 'facturen/1.pdf'), 'oud')
+    a.fails(/Chrome heeft geen PDF gemaakt/, 'record-invoice', invoice('2020-0001', '2020-02-01'), 'facturen/1.pdf')
+    assert.equal(a.rows('invoices.csv'), 0)
+    assert.deepEqual(fs.readdirSync(path.join(a.dir, 'facturen')), ['1.pdf'])
+    assert.equal(fs.readFileSync(path.join(a.dir, 'facturen/1.pdf'), 'utf8'), 'oud')
+  }
+})
+
+test('buiten een administratiemap stopt elk commando met uitleg', () => {
+  const empty = fs.mkdtempSync(path.join(tmpRoot, 'leeg-'))
+  const a = administration({ env: { ADMIN_DATA_DIR: empty } })
+  for (const args of [['next-invoice-number'], ['aangifte', '2020-Q1'], ['dashboard'], ['jaaropgave', '2020'],
+    ['record-invoice', invoice('2020-0001', '2020-02-01'), 'facturen/1.pdf'], ['record-receipt', receipt()]])
+    a.fails(/Geen Vink-administratie gevonden/, ...args)
+  a.ok('fx', 'EUR', '2020-02-01')
+  assert.deepEqual(fs.readdirSync(empty), [])
+})
+
+// ---- Lopend kwartaal ----
+
+test('een lopend kwartaal kan niet worden vastgelegd en telt niet als vastgelegd', () => {
+  const a = administration({ today: '2020-03-31' })
+  a.ok('record-invoice', invoice('2020-0001', '2020-02-01'), 'facturen/1.pdf')
+  assert.match(a.json('aangifte', '2020-Q1').warnings[0], /Voorlopige stand: 2020-Q1/)
+  assert.throws(() => recordQuarter(a, '2020-Q1'), /2020-Q1 loopt nog/)
+  assert.equal(a.rows('aangiftes.csv'), 0)
+
+  // Een rij die eerder al te vroeg is vastgelegd.
+  const april = administration({ today: '2020-04-01' })
+  april.ok('record-invoice', invoice('2020-0001', '2020-02-01'), 'facturen/1.pdf')
+  april.ok('append', 'data/aangiftes.csv', { quarter: '2020-Q1', generated_at: '2020-03-31', r5g: 0 })
+  const before = april.json('dashboard').next_aangifte
+  assert.deepEqual([before.quarter, before.recorded], ['2020-Q1', false])
+  assert.deepEqual(april.json('compute-receipt', receipt()).warnings, [])
+  assert.equal(april.json('jaaropgave', '2020').btw.kwartalen[0].vastgelegd, false)
+
+  recordQuarter(april, '2020-Q1')
+  assert.equal(april.json('dashboard').quarters[0].aangifte.recorded, true)
+  assert.equal(april.json('jaaropgave', '2020').btw.kwartalen[0].vastgelegd, true)
+})
+
+// ---- Onlogische bonnen ----
+
+test('bon: btw die niet bij het bedrag past en een datum in de toekomst vallen op', () => {
+  const a = administration({ today: '2020-06-01' })
+  const warnings = extra => a.json('compute-receipt', receipt(extra)).warnings
+  a.fails(/past niet bij het totaalbedrag/, 'record-receipt', receipt({ amount: 21, vat_amount: 121 }))
+  a.fails(/past niet bij het totaalbedrag/, 'record-receipt', receipt({ amount: -121, vat_amount: 21 }))
+  assert.match(warnings({ amount: 100, vat_amount: 21 })[0], /meer dan 21%/)
+  assert.match(warnings({ date: '2062-02-10' })[0], /in de toekomst/)
+  assert.match(warnings({ category: 'phone_internet' })[0], /zakelijk percentage/)
+  for (const fine of [{}, { amount: -121, vat_amount: -21 }, { amount: 0.99, vat_amount: 0.18 }, { date: '2020-06-01' },
+    { amount: 127, vat_amount: 27, vat_status: 'non_deductible' }, { category: 'phone_internet', business_pct: 70 }])
+    assert.deepEqual(warnings(fine), [])
 })

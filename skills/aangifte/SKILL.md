@@ -49,8 +49,13 @@ totaal afgerond; 5g = 5a − 5b. Door de afronding kan verlegde btw netto € 1 
 ### 3. Toon het overzicht + waarschuwingen
 Presenteer de rubrieken beknopt, het saldo (te betalen of terug te vragen) en de deadline.
 Loop de `warnings` na en meld ze (concept-facturen niet meegeteld, ontbrekend `business_pct`,
-geen data, geen bonnen). Als iets oogt alsof er data mist (bv. wel facturen maar 0 bonnen),
+een onbekend btw-tarief, geen data, geen bonnen). Als iets oogt alsof er data mist (bv. wel facturen maar 0 bonnen),
 wijs daarop voordat je een PDF maakt.
+
+**Loopt het kwartaal nog** (waarschuwing "Voorlopige stand"), stop dan na het overzicht: de code legt een
+kwartaal pas vast als het voorbij is. Wil de gebruiker toch een PDF van de tussenstand, gebruik dan in stap 4
+`render-aangifte` in plaats van `record-aangifte`, met `-voorlopig` in de bestandsnaam. Dat schrijft geen
+CSV-rij.
 
 ### 4. Genereer PDF + leg vast (één deterministische stap)
 Bouw `/tmp/aangifte.json`:

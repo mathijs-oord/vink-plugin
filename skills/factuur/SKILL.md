@@ -22,7 +22,8 @@ eerdere facturen voor dezelfde klant.
 - **Klant niet gevonden?** Vraag de ontbrekende gegevens (naam, t.a.v., adres, postcode, plaats,
   land, evt. BTW-nummer) en voeg een rij toe aan `clients.csv` met een nieuw `id` (`c_002`, …,
   hoogste bestaande +1). Vul `country_type` in: `nl`, `eu` of `non_eu`. Zonder adres en plaats kan er
-  geen geldige factuur (Art. 35a) en weigert de code.
+  geen geldige factuur (Art. 35a) en weigert de code. Zet het btw-nummer van een EU-klant altijd ook in
+  `clients.csv`: de aangifte leest het daar.
 
 ### 2. Smart defaults uit eerdere facturen
 - Filter `data/invoices.csv` op deze `client_id`; pak de **meest recente** factuur.
@@ -40,14 +41,15 @@ eerdere facturen voor dezelfde klant.
   **21%**, maar classificeer naar de aard van de regel: **voedsel, boeken, medicijnen, kapper,
   fietsenmaker → 9%** (zie `${CLAUDE_PLUGIN_ROOT}/rules/btw-tarieven.md`). Twijfel je over een
   regel, of valt 'n product mogelijk onder het verlaagde tarief? Lees de regels en/of leg het
-  kort aan de gebruiker voor in de preview — gok niet stilzwijgend op 21%.
+  kort aan de gebruiker voor in de preview — gok niet stilzwijgend op 21%. De code accepteert alleen
+  21, 9 en 0; voor andere tarieven heeft de aangifte van Vink geen rubriek.
 - De code splitst gemengde facturen automatisch: de PDF toont dan een **BTW-kolom per regel** +
   een totaalregel per tarief, en de aangifte boekt elke regel in de juiste rubriek (1a/1b/1e).
   Bij één uniform tarief blijft de BTW-kolom weg (tarief staat dan onderaan).
 - **Uitzondering — verlegd** (`vat_reverse_charged: true`): alléén als je een **buitenlandse
   zakelijke klant** factureert (BTW-nummer begint niet met `NL`). Dan geen BTW op de factuur +
-  automatische verleggings-zin op de PDF. Een EU-ondernemer (met btw-nummer in `clients.csv`) telt
-  in rubriek 3b + ICP; omzet aan een afnemer buiten de EU komt niet in de aangifte. Zeldzaam — bij
+  automatische verleggings-zin op de PDF. Een EU-ondernemer telt in rubriek 3b + ICP, en de code weigert
+  de factuur zolang zijn btw-nummer niet in `clients.csv` staat; omzet aan een afnemer buiten de EU komt niet in de aangifte. Zeldzaam — bij
   NL-klanten nooit. Twijfel? Lees `${CLAUDE_PLUGIN_ROOT}/rules/nultarief-verlegd-vrijgesteld.md`.
 
 ### 4. Nummer, datum, betaaltermijn & kwartaal

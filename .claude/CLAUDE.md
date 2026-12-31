@@ -46,7 +46,7 @@ node lib/admin.mjs dashboard                           # stand van zaken (read-o
 node lib/admin.mjs render-dashboard <dashboard.json> dashboard.html
 node lib/admin.mjs aangifte 2026-Q2
 node lib/admin.mjs render-aangifte <aangifte.json> aangiftes/2026-Q2-btw-aangifte.pdf
-node lib/admin.mjs record-aangifte <aangifte.json> aangiftes/2026-Q2-btw-aangifte.pdf  # PDF+CSV-rij
+node lib/admin.mjs record-aangifte <aangifte.json> aangiftes/2026-Q2-btw-aangifte.pdf  # PDF+CSV-rij (alleen na afloop van het kwartaal)
 node lib/admin.mjs jaaropgave 2026 [opties.json]        # jaarcijfers → belastbare winst (read-only)
 node lib/admin.mjs render-jaaropgave <jaaropgave.json> jaaropgaven/2026-jaaropgave.pdf
 node lib/admin.mjs record-jaaropgave <jaaropgave.json> jaaropgaven/2026-jaaropgave.pdf  # PDF+CSV-rij
@@ -55,12 +55,16 @@ node lib/admin.mjs mark-paid 2026-0006 2026-06-10
 ```
 
 Data- en uitvoerpaden (`data/...`, `facturen/...`, `jaaropgaven/...`) resolven relatief aan de cwd. Test dus vanuit een aparte
-lege map (niet deze repo), of zet `ADMIN_DATA_DIR` (verplaatst beide). PDF-render gebruikt headless Chrome
+map waarin `/setup-vink` (of `cp -R seed/data`) is gedraaid (niet deze repo; zonder `data/invoices.csv`
+stopt elk commando), of zet `ADMIN_DATA_DIR` (verplaatst beide). PDF-render gebruikt headless Chrome
 (`ADMIN_CHROME` om het pad te overriden).
 
 ## Belangrijk bij wijzigingen
 
 - Draai `npm test` na elke wijziging in `lib/admin.mjs`; voeg bij een gerepareerde fout een test toe.
+- **CSV-waarden:** `COLUMN_RULES` in `admin.mjs` bepaalt per kolom wat leesbaar is; elk commando dat een
+  CSV leest stopt met de rij erbij als iets niet klopt. Voeg je een status, categorie of kolom toe waar een
+  berekening op filtert, zet die daar dan ook bij.
 - Skills roepen `admin.mjs` aan als `node "${CLAUDE_PLUGIN_ROOT}/lib/admin.mjs" ...` en verwijzen naar
   regels als `${CLAUDE_PLUGIN_ROOT}/rules/...`. **Altijd mét accolades**: Claude Code vervangt alleen
   `${CLAUDE_PLUGIN_ROOT}` in de skill-tekst door het echte pad bij het laden; de variabele bestaat
