@@ -83,6 +83,7 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/admin.mjs" compute-imported-invoice /tmp/zelffac
 Dit rekent de regels na tegen het subtotaal, de btw en het totaal van het document, zonder iets weg te
 schrijven. **Sluit het niet aan, dan stopt het commando en zegt het wat afwijkt.** Lees het document dan
 opnieuw (verkeerd overgenomen bedrag, gemiste regel) — pas nooit een bedrag aan om het kloppend te maken.
+Staat er iets in `warnings` (de aangifte over dat kwartaal is al vastgelegd), zet dat bij de preview.
 
 Toon: factuurnummer (van opdrachtgever), opdrachtgever, datum, regels, subtotaal/BTW/totaal,
 en "self-billing: ja/nee". Vraag bevestiging.

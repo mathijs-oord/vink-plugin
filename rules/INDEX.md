@@ -7,17 +7,17 @@ De bestanden horen bij de plugin — gebruikers krijgen nieuwe versies via een p
 
 | Bestand | Onderwerp |
 |---------|-----------|
-| `btw-tarieven.md` | BTW-tarieven 2026, aangifte rubrieken, deadlines, factuurstelsel |
+| `btw-tarieven.md` | BTW-tarieven, aangifte rubrieken, deadlines, factuurstelsel |
 | `nultarief-verlegd-vrijgesteld.md` | Verschil 0% / verlegd / vrijgesteld, wanneer wat |
 | `icp-opgaaf.md` | ICP: wanneer, hoe, deadlines, boetes |
 | `factuureisen.md` | Art. 35a Wet OB, verplichte velden, nummering, e-facturatie |
-| `inkomstenbelasting.md` | Schijven 2026, aftrekposten, rekenvoorbeeld |
-| `jaaropgave.md` | Jaarcijfers zzp'er: W&V + balans, van omzet naar belastbare winst, jaarbedragen 2025/2026, BTW-jaarcontrole |
+| `inkomstenbelasting.md` | Schijven 2026/2027, aftrekposten, rekenvoorbeeld |
+| `jaaropgave.md` | Jaarcijfers zzp'er: W&V + balans, van omzet naar belastbare winst, jaarbedragen 2025–2027, BTW-jaarcontrole |
 | `kor.md` | Kleineondernemersregeling, drempel, voor/nadelen |
 | `kosten-voorbelasting.md` | Aftrekbare kosten, bon vs inkoopfactuur, buitenlandse inkoop |
 | `self-billing.md` | Self-billing facturen, verschil met inkoopfactuur |
 | `bewaarplicht.md` | Art. 52 AWR, termijnen, digitaal bewaren |
-| `afschrijving-investeringen.md` | €450 drempel, afschrijving, KIA 2026, herzieningsregel |
+| `afschrijving-investeringen.md` | €450 drempel, afschrijving, KIA 2026/2027, herzieningsregel |
 | `aanloopkosten.md` | Kosten voor bedrijfsstart, BTW terugvragen, Art. 15 Wet OB |
 
 ## Onderhoud (maintainer)

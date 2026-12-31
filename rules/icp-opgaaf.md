@@ -48,14 +48,14 @@ Maximum 100 klanten via portaal. Meer → boekhoudsoftware.
 | **Per maand** | Verplicht bij >€50.000 goederen per kwartaal; mag altijd | Laatste dag volgende maand |
 | **Per jaar** | Alleen met vergunning, op verzoek (eenmanszaak of samenwerkingsverband van natuurlijke personen) | Na afloop van het jaar |
 
-Kwartaaldeadlines 2026 (zelfde als BTW-aangifte):
+Kwartaaldeadlines (zelfde als BTW-aangifte):
 
-| Kwartaal | Deadline |
-|----------|----------|
-| Q1 | 30 april 2026 |
-| Q2 | 31 juli 2026 |
-| Q3 | 31 oktober 2026 |
-| Q4 | 31 januari 2027 |
+| Kwartaal | Deadline 2026 | Deadline 2027 |
+|----------|---------------|---------------|
+| Q1 | 30 april 2026 | 30 april 2027 |
+| Q2 | 31 juli 2026 | 31 juli 2027 |
+| Q3 | 31 oktober 2026 | 31 oktober 2027 |
+| Q4 | 31 januari 2027 | 31 januari 2028 |
 
 ## Consequenties vergeten
 

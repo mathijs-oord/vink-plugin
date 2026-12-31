@@ -24,6 +24,7 @@ Code/data-scheiding (cruciaal voor de plugin):
 .claude-plugin/plugin.json        plugin-manifest (naam: vink, version bewust weggelaten)
 skills/<naam>/SKILL.md            de skills (auto-discovered)
 lib/admin.mjs                     deterministische CLI
+test/admin.test.mjs               tests voor de CLI (`npm test`)
 templates/                        HTML voor PDF-render
 rules/                            NL fiscale regels (kennisbron) — begin bij rules/INDEX.md
 seed/                             lege templates die /setup-vink naar de gebruikersmap kopieert
@@ -32,7 +33,7 @@ seed/                             lege templates die /setup-vink naar de gebruik
 ## admin.mjs — commando's
 
 ```bash
-node lib/admin.mjs next-invoice-number
+node lib/admin.mjs next-invoice-number 2026-03-15      # jaar uit de factuurdatum
 node lib/admin.mjs fx USD 2026-03-15
 node lib/admin.mjs compute-invoice <inv.json>          # preview (read-only)
 node lib/admin.mjs render-invoice <inv.json> facturen/2026-Q2/2026-0005.pdf
@@ -59,6 +60,7 @@ lege map (niet deze repo), of zet `ADMIN_DATA_DIR` (verplaatst beide). PDF-rende
 
 ## Belangrijk bij wijzigingen
 
+- Draai `npm test` na elke wijziging in `lib/admin.mjs`; voeg bij een gerepareerde fout een test toe.
 - Skills roepen `admin.mjs` aan als `node "${CLAUDE_PLUGIN_ROOT}/lib/admin.mjs" ...` en verwijzen naar
   regels als `${CLAUDE_PLUGIN_ROOT}/rules/...`. **Altijd mét accolades**: Claude Code vervangt alleen
   `${CLAUDE_PLUGIN_ROOT}` in de skill-tekst door het echte pad bij het laden; de variabele bestaat

@@ -79,6 +79,10 @@ Het btw-kwartaal (`vat_period`, `YYYY-QN`) leidt de code zelf af uit de bon-datu
 alleen mee als de bon in een **later** kwartaal moet meetellen — een vergeten bon uit een kwartaal
 waarvan de aangifte al is ingediend zet je op het lopende kwartaal.
 
+Is de aangifte over het kwartaal van de bon al vastgelegd, dan weigert de code zonder expliciete
+`vat_period`. **Vraag de gebruiker of die aangifte al is ingediend**: ja → het lopende kwartaal; nee →
+het kwartaal van de bon, en daarna `/aangifte` opnieuw draaien. Kies niet zelf.
+
 ### 7. Preview (compact) → bevestiging
 Bouw `/tmp/bon.json` — alléén de **WAT**, met de bedragen zoals ze op de bon staan:
 ```json
@@ -99,7 +103,8 @@ node "${CLAUDE_PLUGIN_ROOT}/lib/admin.mjs" compute-receipt /tmp/bon.json
 ```
 Dit rekent om naar euro en bepaalt het kwartaal, zonder iets weg te schrijven. Toon beknopt uit die
 output: leverancier, datum, bedrag in euro (en het originele bedrag + koers indien omgerekend),
-BTW-bedrag, `vat_status` + één regel waarom, categorie, kwartaal. Vraag bevestiging.
+BTW-bedrag, `vat_status` + één regel waarom, categorie, kwartaal. Meld alles uit `warnings`. Vraag
+bevestiging.
 
 ### 8. Na bevestiging: bewaar origineel + leg vast
 1. **Kopieer het bronbestand** naar het kwartaalmapje `bonnen/<vat_period>/` (bewaarplicht
@@ -114,7 +119,9 @@ BTW-bedrag, `vat_status` + één regel waarom, categorie, kwartaal. Vraag bevest
    Dit rekent opnieuw om en schrijft de rij naar `receipts.csv`. **Je tikt zelf geen eurobedrag,
    koers of kwartaal over.** Het commando print de weggeschreven rij terug — gebruik die in je
    melding. Staat dezelfde inkoopfactuur (leverancier + factuurnummer) er al in, dan stopt het
-   commando en schrijft het niets.
+   commando en schrijft het niets. Zonder factuurnummer doet het dat ook bij dezelfde leverancier,
+   datum en hetzelfde bedrag; zet `"allow_duplicate": true` alleen als de gebruiker bevestigt dat het
+   een tweede aankoop is.
 
 Meld kort: leverancier, bedrag, classificatie, kwartaal.
 

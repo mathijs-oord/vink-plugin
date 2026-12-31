@@ -1,4 +1,4 @@
-# BTW-tarieven en -aangifte (2026)
+# BTW-tarieven en -aangifte (2026/2027)
 
 *Laatst geverifieerd: 14 november 2026*
 
@@ -63,14 +63,16 @@ over de aangifte.
 
 1a = wat je NL-klanten factureerde, 5b = BTW op je kosten, het verschil betaal je.
 
-## Kwartaaldeadlines 2026
+## Kwartaaldeadlines 2026 en 2027
 
-| Kwartaal | Periode | Deadline aangifte + betaling |
-|----------|---------|------------------------------|
-| Q1 | jan–mrt | **30 april 2026** |
-| Q2 | apr–jun | **31 juli 2026** |
-| Q3 | jul–sep | **31 oktober 2026** |
-| Q4 | okt–dec | **31 januari 2027** |
+*Geverifieerd: 31 december 2026*
+
+| Kwartaal | Periode | Deadline 2026 | Deadline 2027 |
+|----------|---------|---------------|---------------|
+| Q1 | jan–mrt | **30 april 2026** | **30 april 2027** |
+| Q2 | apr–jun | **31 juli 2026** | **31 juli 2027** |
+| Q3 | jul–sep | **31 oktober 2026** | **31 oktober 2027** |
+| Q4 | okt–dec | **31 januari 2027** | **31 januari 2028** |
 
 - Altijd aangifte doen, ook bij €0 omzet (nul-aangifte)
 - Te laat = boete van €82. Geen boete als de aangifte binnen 7 kalenderdagen na de uiterste datum binnen is

@@ -21,7 +21,8 @@ eerdere facturen voor dezelfde klant.
 - `data/clients.csv` — zoek de klant (fuzzy op naam). Meerdere matches → vraag welke.
 - **Klant niet gevonden?** Vraag de ontbrekende gegevens (naam, t.a.v., adres, postcode, plaats,
   land, evt. BTW-nummer) en voeg een rij toe aan `clients.csv` met een nieuw `id` (`c_002`, …,
-  hoogste bestaande +1). Zonder adres/postcode/plaats kan er geen geldige factuur (Art. 35a).
+  hoogste bestaande +1). Vul `country_type` in: `nl`, `eu` of `non_eu`. Zonder adres en plaats kan er
+  geen geldige factuur (Art. 35a) en weigert de code.
 
 ### 2. Smart defaults uit eerdere facturen
 - Filter `data/invoices.csv` op deze `client_id`; pak de **meest recente** factuur.
@@ -50,8 +51,9 @@ eerdere facturen voor dezelfde klant.
   NL-klanten nooit. Twijfel? Lees `${CLAUDE_PLUGIN_ROOT}/rules/nultarief-verlegd-vrijgesteld.md`.
 
 ### 4. Nummer, datum, betaaltermijn & kwartaal
-- Factuurnummer: `node "${CLAUDE_PLUGIN_ROOT}/lib/admin.mjs" next-invoice-number` → `YYYY-NNNN`. **Nooit zelf verzinnen.**
 - Datum: vandaag, tenzij anders opgegeven.
+- Factuurnummer: `node "${CLAUDE_PLUGIN_ROOT}/lib/admin.mjs" next-invoice-number <factuurdatum>` → `YYYY-NNNN`,
+  met het jaar uit de factuurdatum. **Nooit zelf verzinnen.**
 - Betaaltermijn (`payment_term_days`): `client.payment_terms` (kolom in clients.csv) als die gevuld
   is, anders `business.payment_terms_days` (14). **De vervaldatum reken je niet zelf uit** — die
   berekent `record-invoice` deterministisch uit datum + termijn.
@@ -80,7 +82,7 @@ neem dus géén `subtotal`/`vat`/`total`/`due_date`/`amount` op in de JSON:
 ```json
 {
   "business": { …uit business.json… },
-  "client":   { "id": "c_001", …name, attention, address, postal_code, city, country, vat_number… },
+  "client":   { "id": "c_001", …name, attention, address, postal_code, city, country, country_type, vat_number… },
   "invoice": {
     "number": "2026-0005", "date": "2026-06-05",
     "vat_reverse_charged": false, "reference": "", "notes": "",
@@ -110,9 +112,12 @@ Dit berekent regels/subtotaal/BTW/totaal **en** de vervaldatum, rendert de PDF, 
 keer `invoices.csv` + `invoice_items.csv` weg (kwartaalmapje wordt automatisch aangemaakt). **Je tikt
 zelf geen enkel bedrag of datum over.** Het commando print de weggeschreven waarden terug (nummer,
 vervaldatum, subtotaal, BTW, totaal, pad) — gebruik die in je melding. Bestaat het factuurnummer al,
-dan stopt het commando en schrijft het niets (duplicaat-guard); kies dan een nieuw nummer. Het stopt
-ook bij een ongeldige datum (geen `YYYY-MM-DD`), een factuur zonder regels of een aantal/tarief dat
-geen getal is (punt als decimaalteken) — corrigeer de JSON en draai opnieuw.
+dan stopt het commando en schrijft het niets (duplicaat-guard); vraag dan opnieuw een nummer op met
+`next-invoice-number`. Het stopt ook bij ontbrekende factuurgegevens (zie "Factuureisen"), een
+ongeldige datum (geen `YYYY-MM-DD`), een factuur zonder regels of een aantal/tarief dat geen getal is
+(punt als decimaalteken) — vraag wat ontbreekt, corrigeer de JSON en draai opnieuw.
+
+Staat er iets in `warnings` (de aangifte over dat kwartaal is al vastgelegd), meld dat altijd letterlijk.
 
 Open daarna de PDF: `open facturen/<YYYY-QN>/2026-0005.pdf`. Meld kort: nummer, klant, totaal, pad.
 
@@ -120,9 +125,11 @@ Open daarna de PDF: `open facturen/<YYYY-QN>/2026-0005.pdf`. Meld kort: nummer, 
 > aangifte. Default (zonder `status`) is `sent`.
 
 ## Factuureisen (Art. 35a Wet OB) — afgedwongen
-Afzender naam/adres/BTW-nr/KvK/IBAN, klantnaam + adres, oplopend factuurnummer, factuurdatum,
-≥1 regel met omschrijving/aantal/tarief, BTW-bedrag (of verleggings-vermelding). Ontbreekt er
-iets bij afzender of klant → vul aan vóór je genereert. Details: `${CLAUDE_PLUGIN_ROOT}/rules/factuureisen.md`.
+Afzender naam/adres/postcode/plaats/BTW-nr/KvK/IBAN, klantnaam + adres + plaats, oplopend
+factuurnummer, factuurdatum, ≥1 regel met omschrijving/aantal/tarief, BTW-bedrag (of
+verleggings-vermelding). Bij verlegd ook het btw-nummer van de klant, tenzij die buiten de EU zit
+(`country_type: "non_eu"`, leg dat dan ook vast in `clients.csv`). Ontbreekt er iets bij afzender of
+klant → vul aan vóór je genereert; vul nooit zelf iets in. Details: `${CLAUDE_PLUGIN_ROOT}/rules/factuureisen.md`.
 
 ## Belangrijk
 - `status` van een nieuwe factuur = `sent` (hij telt dan mee in de BTW-aangifte). Gebruik

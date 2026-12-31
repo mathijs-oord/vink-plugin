@@ -24,6 +24,8 @@ Dit leest `invoices.csv`, `receipts.csv` en `aangiftes.csv` en geeft JSON terug 
 - `year`, `current_quarter`, `generated_at`.
 - `year_totals` — jaartotalen: `omzet` (ex btw), `omzet_incl`, `kosten`, `net`, `invoice_count`,
   `receipt_count`. Dit zijn de headline-cijfers, zodat een net-begonnen kwartaal geen leeg beeld geeft.
+- `previous_year` — alleen in het eerste kwartaal: `year`, `omzet`, `kosten`, `net` en aantallen van het
+  vorige jaar (anders `null`). Het dashboard zet die naast de jaartotalen; noem ze ook in je samenvatting.
 - `quarters[]` — de vier kwartalen van het jaar, elk met `omzet`, `kosten`, `net`, `phase`
   (`past`/`current`/`future`), `has_data` (staan er facturen of bonnen in?) en `aangifte` (`recorded`,
   `deadline_date`, `deadline_days`).

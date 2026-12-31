@@ -57,13 +57,23 @@
   .reverse-note { font-size: 8pt; color: #888; margin-top: 16px; }
   .notes { font-size: 8pt; color: #666; margin-top: 14px; white-space: pre-wrap; }
 
-  /* --- Footer onderaan de pagina --- */
+  table.items tbody tr, .totals { break-inside: avoid; }
+
+  /* --- Footer onderaan de pagina ---
+     De zichtbare footer staat vast onderaan elke pagina en neemt zelf geen ruimte in. De tfoot van
+     table.page herhaalt op elke pagina een onzichtbare kopie en houdt zo precies die hoogte vrij,
+     anders vallen op een lange factuur regels achter het betaalblok. */
+  table.page { width: 100%; border-collapse: collapse; }
+  table.page > tbody > tr > td, table.page > tfoot > tr > td { padding: 0; }
+  table.page > tfoot { break-inside: avoid; }
+  .footer-space { visibility: hidden; padding-top: 14px; }
   .footer { position: fixed; left: 0; right: 0; bottom: 0; }
   .pay-box { background: #fafaf9; border-radius: 3px; padding: 8px 10px; font-size: 8pt; color: #666; }
   .kvk-line { border-top: 0.5px solid #eee; margin-top: 10px; padding-top: 6px; text-align: center; font-size: 7pt; color: #aaa; }
 </style>
 </head>
 <body>
+  <table class="page"><tbody><tr><td>
   <div class="biz-name">{{BUSINESS_NAME}}</div>
   <div class="biz-meta">
     <div>{{BUSINESS_ADDRESS}}</div>
@@ -120,6 +130,13 @@
 
   {{REVERSE_NOTE}}
   {{NOTES}}
+  </td></tr></tbody>
+  <tfoot><tr><td>
+    <div class="footer-space">
+      <div class="pay-box">{{PAY_INSTRUCTION}}</div>
+      <div class="kvk-line">{{L_COC}}: {{BUSINESS_KVK}} | {{L_VAT}}: {{BUSINESS_VAT}} | IBAN: {{BUSINESS_IBAN}}</div>
+    </div>
+  </td></tr></tfoot></table>
 
   <div class="footer">
     <div class="pay-box">{{PAY_INSTRUCTION}}</div>

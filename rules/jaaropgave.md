@@ -73,29 +73,28 @@ Zvw-bijdrage berekent de Belastingdienst uit je hele aangifte — die rekent Vin
 
 ## Jaarbedragen
 
-| | 2025 | 2026 | 2027 (Belastingplan 2027) |
+| | 2025 | 2026 | 2027 |
 |---|---|---|---|
 | Zelfstandigenaftrek | € 2.470 | € 1.200 | € 900 |
 | Startersaftrek | € 2.123 | € 2.123 | € 10, afgeschaft per 2028 |
 | MKB-winstvrijstelling | 12,7% | 12,7% | 12,7% |
-| Urencriterium | 1.225 uur | 1.225 uur | — |
-| KIA: geen aftrek t/m | € 2.900 | € 2.900 | — |
-| KIA: 28% van het bedrag | € 2.901 – € 70.602 | € 2.901 – € 71.683 | — |
-| KIA: vast bedrag | € 19.769 (t/m € 130.744) | € 20.072 (t/m € 132.746) | — |
-| KIA: afbouw 7,56% boven | € 130.744 (tot € 392.230) | € 132.746 (tot € 398.236) | — |
-| Drempel beperkt aftrekbare kosten | € 5.700 (of 80%) | € 5.700 (of 80%) | — |
+| Urencriterium | 1.225 uur | 1.225 uur | 1.225 uur |
+| KIA: geen aftrek t/m | € 2.900 | € 2.900 | € 3.000 |
+| KIA: 28% van het bedrag | € 2.901 – € 70.602 | € 2.901 – € 71.683 | € 3.001 – € 72.797 |
+| KIA: vast bedrag | € 19.769 (t/m € 130.744) | € 20.072 (t/m € 132.746) | € 20.384 (t/m € 134.810) |
+| KIA: afbouw 7,56% boven | € 130.744 (tot € 392.230) | € 132.746 (tot € 398.236) | € 134.810 (tot € 404.428) |
+| Drempel beperkt aftrekbare kosten | € 5.700 (of 80%) | € 5.700 (of 80%) | niet nagekeken |
 | Zakelijke km privévervoermiddel | € 0,23 | € 0,25 | € 0,25 |
-| Zvw-bijdrage zelfstandigen | 5,26% | 4,85% (max. bijdrage-inkomen € 79.409) | — |
+| Zvw-bijdrage zelfstandigen | 5,26% | 4,85% (max. bijdrage-inkomen € 79.409) | niet nagekeken |
 
-- **2027** komt uit het Belastingplan 2027 (Prinsjesdag, 15 september 2026). De Tweede Kamer nam het op
-  12 november 2026 aan; de Eerste Kamer stemt naar verwachting in december. Staat daarom nog **niet** in
-  `IB_PARAMS`. Toevoegen zodra de wet is aangenomen en de Belastingdienst de bedragen publiceert
-  (inclusief de KIA-tabel 2027).
+- **2027** *(geverifieerd 31 december 2026)*: de Eerste Kamer nam het Belastingplan 2027 op 15 december
+  2026 aan. Aftrekbedragen en MKB-winstvrijstelling uit de aangiftetoelichting 2027, de KIA-tabel uit de
+  Bijstellingsregeling directe belastingen 2027 (Stcrt. 2026, 43889).
 - De € 0,25 per km over 2026 volgt uit het beleidsbesluit van 17 mei 2026 (Stcrt. 2026, 18302), met
   terugwerkende kracht tot 1 januari 2026. Het besluit vervalt per 1 januari 2027; het Belastingplan 2027
   legt de € 0,25 wettelijk vast, zodat het bedrag ook in 2027 geldt.
 - Bij AOW-leeftijd aan het begin van het jaar gelden halve bedragen voor zelfstandigen- en
-  startersaftrek (2026: € 600 / € 1.062). Niet geïmplementeerd.
+  startersaftrek (2026: € 600 / € 1.062; 2027: € 450 / € 5). Niet geïmplementeerd.
 
 ## Rekenregels
 
@@ -183,6 +182,9 @@ bedrijfskosten).
 - [Belastingdienst — Winst-en-verliesrekening en balans (2025)](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/winst_en_verliesrekening_en_balans)
 - [Belastingdienst — Ondernemersaftrek en investeringsaftrek (2025)](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/ondernemersaftrek_en_investeringsaftrek)
 - [Belastingdienst — Ondernemersaftrek en investeringsaftrek (2026)](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek)
+- [Belastingdienst — Ondernemersaftrek en investeringsaftrek (2027)](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek)
+- [Staatscourant 2026, 43889 — Bijstellingsregeling directe belastingen 2027](https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html)
+- [Rijksoverheid — Belangrijkste belastingwijzigingen 2027](https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027)
 - [Belastingdienst — KIA 2025](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/investeringsaftrek-2025/kleinschaligheidsinvesteringsaftrek-2025)
 - [Belastingdienst — KIA 2026](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/investeringsaftrek-2026/kleinschaligheidsinvesteringsaftrek-2026)
 - [Belastingdienst — Drempel beperkt aftrekbare kosten 2025](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/drempel-beperkt-aftrekbare-kosten-2025)

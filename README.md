@@ -174,6 +174,12 @@ Daarna in een lege testmap `/setup-vink` draaien. Een marketplace op een lokaal 
 rechtstreeks uit je werkmap: wijzigingen (ook ongecommitte) zijn actief na `/reload-plugins` of bij
 een nieuwe sessie — committen of `marketplace update` is daarvoor niet nodig.
 
+**Tests** (geen dependencies, geen Chrome of netwerk nodig):
+
+```bash
+npm test
+```
+
 **Validatie:**
 
 ```bash

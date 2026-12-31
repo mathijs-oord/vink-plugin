@@ -1,4 +1,4 @@
-# Inkomstenbelasting ZZP'er (2026)
+# Inkomstenbelasting ZZP'er (2026/2027)
 
 *Laatst geverifieerd: 14 november 2026*
 
@@ -14,6 +14,14 @@ Wijzigingen t.o.v. 2025:
 - Schijf 1: grens van €38.441 → €38.883, tarief van 35,82% → 35,75%
 - Schijf 2: grens van €76.817 → €78.426, tarief van 37,48% → 37,56%
 - Schijf 3: ongewijzigd (49,50%)
+
+## 2027
+
+*Geverifieerd: 31 december 2026*
+
+Schijf 1 loopt tot € 39.337 (35,84%), schijf 2 tot € 80.819 (38,02%); het tarief van schijf 3 is niet
+nagekeken. Zelfstandigenaftrek € 900, startersaftrek € 10 (vervalt per 2028), MKB-winstvrijstelling 12,7%.
+Bron: [Rijksoverheid — Belangrijkste belastingwijzigingen 2027](https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027).
 
 ## Aftrekposten
 
@@ -53,6 +61,7 @@ Belastbaar inkomen                       €60.062
 
 - IB-aangifte over 2025: vóór **1 mei 2026**
 - IB-aangifte over 2026: vóór **1 mei 2027**
+- IB-aangifte over 2027: vóór **1 mei 2028**
 
 ## Bronnen
 
