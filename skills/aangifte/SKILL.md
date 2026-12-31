@@ -78,6 +78,7 @@ herinner de gebruiker dat er naast de BTW-aangifte ook een **ICP-opgaaf** moet (
   bv. auto), 2a (binnenlands verlegde inkoop), 3a (uitvoer van goederen), 3c en 5d (KOR). Speelt een
   daarvan, zeg het erbij.
 - Bonnen tellen mee op hun `vat_period`, niet op datum — zo kun je een vergeten bon in een al
-  betaald kwartaal alsnog in het eerstvolgende kwartaal meenemen (geen suppletie nodig).
+  ingediend kwartaal alsnog in het eerstvolgende kwartaal meenemen. Dat mag tot en met € 1.000
+  btw-verschil; daarboven is een suppletie nodig (zie `${CLAUDE_PLUGIN_ROOT}/rules/jaaropgave.md`).
 - Een al ingediend kwartaal opnieuw draaien geeft simpelweg een nieuwe PDF + extra CSV-regel; dat
   overschrijft niets. Corrigeren doet de gebruiker met de hand.

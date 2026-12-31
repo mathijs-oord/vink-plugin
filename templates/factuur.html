@@ -40,7 +40,7 @@
   table.items thead th.num { text-align: right; }
   table.items thead th + th, table.items tbody td + td { padding-left: 22px; }
   table.items tbody td { padding: 7px 0; vertical-align: top; font-size: 9pt; }
-  table.items tbody td.num { text-align: right; }
+  table.items tbody td.num { text-align: right; white-space: nowrap; }
   table.items tbody td.desc { width: 44%; }
   table.items .unit { white-space: nowrap; }
   table.items tbody tr:not(:last-child) td { border-bottom: 1px solid #f0f0f0; }
@@ -63,7 +63,9 @@
      De zichtbare footer staat vast onderaan elke pagina en neemt zelf geen ruimte in. De tfoot van
      table.page herhaalt op elke pagina een onzichtbare kopie en houdt zo precies die hoogte vrij,
      anders vallen op een lange factuur regels achter het betaalblok. */
-  table.page { width: 100%; border-collapse: collapse; }
+  /* Vaste breedte: anders duwt een lange URL in een omschrijving nummer en totaal van de pagina. */
+  table.page { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .biz-name, .biz-meta, .client, table.items td.desc, .notes, .pay-box { overflow-wrap: anywhere; }
   table.page > tbody > tr > td, table.page > tfoot > tr > td { padding: 0; }
   table.page > tfoot { break-inside: avoid; }
   .footer-space { visibility: hidden; padding-top: 14px; }

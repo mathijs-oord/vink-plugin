@@ -77,11 +77,13 @@ Geef `vat_breakdown` mee als lijst, in de valuta van de bon:
 ### 6. BTW-periode
 Het btw-kwartaal (`vat_period`, `YYYY-QN`) leidt de code zelf af uit de bon-datum. Geef `vat_period`
 alleen mee als de bon in een **later** kwartaal moet meetellen — een vergeten bon uit een kwartaal
-waarvan de aangifte al is ingediend zet je op het lopende kwartaal.
+waarvan de aangifte al is ingediend zet je op het lopende kwartaal, zolang het btw-verschil € 1.000 of
+minder is. Daarboven is een suppletie over het oude kwartaal nodig en blijft de bon daar staan.
 
 Is de aangifte over het kwartaal van de bon al vastgelegd, dan weigert de code zonder expliciete
-`vat_period`. **Vraag de gebruiker of die aangifte al is ingediend**: ja → het lopende kwartaal; nee →
-het kwartaal van de bon, en daarna `/aangifte` opnieuw draaien. Kies niet zelf.
+`vat_period`. **Vraag de gebruiker of die aangifte al is ingediend** en volg de melding van de code: die
+zegt welk kwartaal erbij hoort en of er een suppletie nodig is. Kies niet zelf. De code kijkt per bon;
+komen er meer vergeten bonnen uit hetzelfde kwartaal, tel de verschillen dan samen voor die grens.
 
 ### 7. Preview (compact) → bevestiging
 Bouw `/tmp/bon.json` — alléén de **WAT**, met de bedragen zoals ze op de bon staan:

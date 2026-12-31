@@ -171,7 +171,7 @@ de code controleert dat en waarschuwt bij een verschil.
 ## Niet in de jaaropgave
 
 Auto van de zaak en bijtelling, werkruimte thuis, voorraad en onderhanden werk, willekeurige
-afschrijving (starters; vervalt volgens het voorstel per 2028), desinvesteringsbijtelling,
+afschrijving (starters; vervalt per 2028), desinvesteringsbijtelling,
 energie-/milieu-investeringsaftrek, meewerkaftrek, stakingsaftrek, privé-opnamen en -stortingen, het
 privédeel van de aangifte (o.a. AOV-premie en lijfrente — dat zijn persoonlijke aftrekposten, geen
 bedrijfskosten).

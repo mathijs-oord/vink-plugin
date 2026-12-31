@@ -62,8 +62,10 @@ eerdere facturen voor dezelfde klant.
   Het mapje wordt automatisch aangemaakt door `record-invoice` als het nog niet bestaat.
 
 ### 5. Preview (compact) → bevestiging
-Bouw de invoice-JSON en draai `node "${CLAUDE_PLUGIN_ROOT}/lib/admin.mjs" compute-invoice <pad.json>` om subtotaal/BTW/
-totaal deterministisch te krijgen. Toon een **compacte** preview met alleen beslis-relevante data:
+Bouw de volledige JSON uit stap 6 (dus mét `business` en `client`) en draai
+`node "${CLAUDE_PLUGIN_ROOT}/lib/admin.mjs" compute-invoice /tmp/factuur.json` om subtotaal/BTW/totaal
+deterministisch te krijgen. Staat er iets in `warnings`, los dat eerst op: vraag ontbrekende gegevens
+aan de gebruiker, en meld het als de aangifte over dat kwartaal al is vastgelegd. Toon een **compacte** preview met alleen beslis-relevante data:
 
 ```
 Factuur 2026-0005 — Voorbeeld Klant B.V. — datum 05-06-2026, vervalt 19-06-2026

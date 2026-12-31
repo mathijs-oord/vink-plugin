@@ -20,8 +20,11 @@ Wijzigingen t.o.v. 2025:
 *Geverifieerd: 31 december 2026*
 
 Schijf 1 loopt tot € 39.337 (35,84%), schijf 2 tot € 80.819 (38,02%); het tarief van schijf 3 is niet
-nagekeken. Zelfstandigenaftrek € 900, startersaftrek € 10 (vervalt per 2028), MKB-winstvrijstelling 12,7%.
-Bron: [Rijksoverheid — Belangrijkste belastingwijzigingen 2027](https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027).
+nagekeken ([Rijksoverheid](https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027)).
+
+Zelfstandigenaftrek € 900, startersaftrek € 10, MKB-winstvrijstelling 12,7%
+([Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek)).
+De startersaftrek vervalt per 2028 ([Ondernemersplein](https://ondernemersplein.overheid.nl/wetswijzigingen/startersaftrek-gaat-omlaag-en-verdwijnt/)).
 
 ## Aftrekposten
 

@@ -127,6 +127,16 @@ test('btw verlegd vraagt het btw-nummer van de klant, behalve buiten de EU', () 
   a.ok('record-invoice', invoice('2026-0002', '2026-03-01', reverse, { ...CLIENT, country: 'Verenigde Staten', country_type: 'non_eu' }), 'facturen/2.pdf')
 })
 
+test('factuurpreview meldt vooraf waar record-invoice op zou stoppen', () => {
+  const a = administration()
+  const preview = a.json('compute-invoice', invoice('2026-0001', '2026-03-01', { vat_reverse_charged: true }, { name: 'Klant BV' }))
+  assert.equal(preview.total, 100)
+  assert.match(preview.warnings[0], /client\.address, client\.city/)
+  assert.match(preview.warnings[1], /client\.vat_number/)
+  assert.deepEqual(a.json('compute-invoice', invoice('2026-0001', '2026-03-01')).warnings, [])
+  assert.equal(a.json('compute-invoice', { line_items: [LINE] }).total, 121)
+})
+
 test('te late factuur: waarschuwing als de aangifte al is vastgelegd', () => {
   const a = administration()
   recordQuarter(a, '2020-Q1')
@@ -161,6 +171,22 @@ test('bon in een vastgelegd kwartaal vraagt om een expliciet kwartaal', () => {
   const rerun = a.json('record-receipt', receipt({ supplier_name: 'Andere', vat_period: '2020-Q1' }))
   assert.match(rerun.warnings[0], /opnieuw/)
   assert.equal(a.rows('receipts.csv'), 2)
+})
+
+test('late bon boven € 1.000 btw: suppletie in plaats van doorschuiven', () => {
+  const a = administration({ today: '2020-08-01' })
+  recordQuarter(a, '2020-Q1')
+  const big = extra => receipt({ amount: 12100, vat_amount: 2100, ...extra })
+  a.fails(/suppletie over 2020-Q1/, 'record-receipt', big())
+  assert.match(a.json('compute-receipt', big({ vat_period: '2020-Q3' })).warnings[0], /niet doorschuiven/)
+  assert.match(a.json('compute-receipt', big({ vat_period: '2020-Q1' })).warnings[0], /opnieuw/)
+
+  // Precies € 1.000 mag door, net als een grote bon waarvan maar een klein deel zakelijk is.
+  a.fails(/Al ingediend: zet "vat_period": "2020-Q3"/, 'record-receipt', receipt({ amount: 5761.9, vat_amount: 1000 }))
+  a.fails(/Al ingediend: zet "vat_period": "2020-Q3"/, 'record-receipt', big({ business_pct: 40 }))
+  // Verlegde btw valt tegen zichzelf weg.
+  a.fails(/Al ingediend: zet "vat_period": "2020-Q3"/, 'record-receipt',
+    receipt({ amount: 10000, vat_amount: 0, vat_status: 'reverse_charge_eu' }))
 })
 
 test('bon zonder factuurnummer wordt niet stil dubbel geboekt', () => {
